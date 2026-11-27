@@ -56,18 +56,59 @@ main{
 }
 
 #area-preview{
-    background-image: url(../img/DE_POR_V.jpg);
-    background-size: cover;
+    margin: 20px;
+}
 
+.cartaz{
+    --topo: 15.4%;                 /* o JS sobrescreve este valor */
+
+    position: relative;
+    container-type: inline-size;
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     border: 1px solid black;
-    width: 297px;
-    height: 420px;
+}
+
+/* Área livre abaixo da faixa, onde o conteúdo fica centralizado */
+.prev-conteudo{
+    position: absolute;
+    top: var(--topo);
+    left: 0;
+    right: 0;
+    bottom: 0;
 
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: center;             /* centro na vertical */
+    align-items: center;                 /* centro na horizontal */
+    text-align: center;
+    padding: 0 6cqw;
+    overflow-wrap: anywhere;             /* nomes longos quebram em vez de vazar */
 }
 
-#prev-detalhes{
-    margin-top: 15vh;
-
+/* Formato: A3, A4 e A5 têm a mesma proporção, então o preview é igual */
+.cartaz.A3V, .cartaz.A4V, .cartaz.A5V{
+    width: 297px;
+    aspect-ratio: 297 / 420;
 }
+.cartaz.A3H, .cartaz.A4H, .cartaz.A5H{
+    width: 420px;
+    aspect-ratio: 420 / 297;
+}
+
+.prev-detalhes    { font-size: 9cqw;  font-weight: 700; }
+.prev-complemento { font-size: 5cqw; }
+.prev-preco{
+    --escala: 1;                              /* o JS altera este valor */
+    font-size: calc(18cqw * var(--escala));
+    font-weight: 800;
+    white-space: nowrap;                      /* não quebra enquanto couber reduzindo */
+}
+
+/* Só entra em ação quando a fonte já chegou no tamanho mínimo */
+.prev-preco.quebra{
+    white-space: normal;
+}
+.prev-periodo     { font-size: 3.5cqw; }

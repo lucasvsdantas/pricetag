@@ -1,0 +1,25 @@
+/* Esconde tudo que não é o cartaz */
+header, #opcoes, #btn-pdf{
+    display: none;
+}
+
+html, body, main, #area-preview{
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.cartaz{
+    border: none;
+    -webkit-print-color-adjust: exact;   /* sem isso o navegador não imprime a imagem de fundo */
+    print-color-adjust: exact;
+    break-inside: avoid;
+}
+
+/* Tamanho real do papel em milímetros */
+.cartaz.A3V{ width: 297mm; height: 420mm; }
+.cartaz.A4V{ width: 210mm; height: 297mm; }
+.cartaz.A5V{ width: 148mm; height: 210mm; }
+.cartaz.A3H{ width: 420mm; height: 297mm; }
+.cartaz.A4H{ width: 297mm; height: 210mm; }
+.cartaz.A5H{ width: 210mm; height: 148mm; }

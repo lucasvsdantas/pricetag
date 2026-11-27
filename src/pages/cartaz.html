@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/cartaz.css">
     <link rel="stylesheet" href="../css/mediaquery_cartaz.css">
+    <link rel="stylesheet" href="../css/impressao.css" media="print">
     <title>Pricetag - Cartaz</title>
 </head>
 <body>
@@ -85,13 +86,15 @@
         <!--Area de Preview do cartaz-->
         <article id="area-preview">
             <div id="campo-preview" class="cartaz A3V DeP Oferta">
-                <div id="prev-campanha" class="prev-campanha"></div>
-                <div id="prev-detalhes" class="prev-detalhes"></div>
-                <div id="prev-complemento" class="prev-complemento"></div>
-                <div id="prev-preco" class="prev-preco" inputmode="numeric">R$ 0,00</div>
-                <div id="prev-periodo" class="prev-periodo"></div>
+                <div class="prev-conteudo">
+                    <div id="prev-detalhes" class="prev-detalhes"></div>
+                    <div id="prev-complemento" class="prev-complemento"></div>
+                    <div id="prev-preco" class="prev-preco">R$ 0,00</div>
+                    <div id="prev-periodo" class="prev-periodo"></div>
+                </div>
             </div>
         </article>
+        <button id="btn-pdf" type="button">Gerar PDF</button>
     </main>
     <script src="../js/cartaz.js" defer></script>
 </body>
